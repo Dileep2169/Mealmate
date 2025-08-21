@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Failed</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fdf0f0, #ffeaea);
+        }
+
+        .error-box {
+            background: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+            max-width: 400px;
+            width: 100%;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        .error-icon {
+            font-size: 60px;
+            color: #e53935;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: #b71c1c;
+        }
+
+        p {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .retry-btn {
+            display: inline-block;
+            padding: 12px 22px;
+            background: linear-gradient(135deg, #e53935, #c62828);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .retry-btn:hover {
+            background: linear-gradient(135deg, #c62828, #8e0000);
+            transform: translateY(-2px);
+        }
+
+        .retry-btn:active {
+            transform: scale(0.96);
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+<body>
+    <div class="error-box">
+        <div class="error-icon">⚠️</div>
+        <h3>Login Failed</h3>
+        <p>Incorrect username or password. Please try again.</p>
+        <a class="retry-btn" href="/login">🔄 Try Again</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Page - Meal Mate</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #42a5f5, #5c6bc0); /* blue-purple modern gradient */
+            color: #fff;
+            text-align: center;
+        }
+
+        .welcome-box {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 40px 50px;
+            border-radius: 15px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0px 8px 25px rgba(0,0,0,0.2);
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        h3 {
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        a {
+            display: inline-block;
+            margin: 10px;
+            padding: 14px 28px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: transform 0.2s ease, background 0.3s ease;
+        }
+
+        /* Sign Up Button */
+        .btn-signup {
+            background: linear-gradient(135deg, #00c853, #2e7d32);
+            color: #fff;
+        }
+        .btn-signup:hover {
+            background: linear-gradient(135deg, #2e7d32, #1b5e20);
+            transform: translateY(-3px);
+        }
+
+        /* Sign In Button */
+        .btn-signin {
+            background: linear-gradient(135deg, #ff7043, #f4511e);
+            color: #fff;
+        }
+        .btn-signin:hover {
+            background: linear-gradient(135deg, #f4511e, #c62828);
+            transform: translateY(-3px);
+        }
+
+        a:active {
+            transform: scale(0.96);
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(30px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome-box">
+        <h3>👋 Welcome Meal Mate Friend</h3>
+        <a href="open_signup" class="btn-signup">✨ Sign Up</a>
+        <a href="open_signin" class="btn-signin">🔑 Sign In</a>
+    </div>
+</body>
+</html>

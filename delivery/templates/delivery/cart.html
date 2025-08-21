@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #fceabb, #f8b500);
+      padding: 30px;
+      color: #333;
+    }
+
+    h2 {
+      margin-top: 30px;
+      font-size: 24px;
+      color: #444;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    thead {
+      background-color: #ff6f61;
+      color: white;
+    }
+
+    th, td {
+      text-align: center;
+      padding: 15px;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    tr:hover {
+      background-color: #fff3e0;
+      transition: 0.3s;
+    }
+
+    img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .total {
+      font-size: 20px;
+      margin: 20px 0;
+      font-weight: bold;
+      color: #444;
+    }
+
+    form {
+      margin-top: 10px;
+    }
+
+    input[type="submit"] {
+      padding: 12px 30px;
+      background-color: #ff6f61;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #e55a4f;
+    }
+
+    .username {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="username">{{username}}</div>
+
+  <!-- Menu Table -->
+  <table>
+    <thead>
+      <tr>
+        <th>Item Image</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Price</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in itemList %}
+      <tr>
+        <td><img src="{{ item.picture }}"></td>
+        <td>{{ item.name }}</td>
+        <td>{{ item.description }}</td>
+        <td>₹{{ item.price }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <!-- Total and Checkout -->
+  <div class="total">Total Price: ₹{{total_price}}</div>
+
+  <form action="{% url 'checkout' username %}">
+    <input type="submit" value="CHECK OUT" />
+  </form>
+
+</body>
+</html>

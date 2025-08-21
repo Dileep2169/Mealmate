@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign In</title>
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #42a5f5, #5c6bc0); /* Blue-purple gradient */
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #333;
+      padding: 20px;
+    }
+
+    form {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 14px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      max-width: 400px;
+      width: 100%;
+      box-sizing: border-box;
+      animation: fadeIn 0.7s ease-in-out;
+    }
+
+    h3 {
+      text-align: center;
+      color: #283593;
+      margin-bottom: 30px;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #444;
+      font-size: 14px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      box-sizing: border-box;
+      transition: border-color 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      border-color: #42a5f5;
+      outline: none;
+      box-shadow: 0 0 6px rgba(66, 165, 245, 0.6);
+      background: #fff;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #42a5f5, #283593);
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #283593, #1a237e);
+      transform: translateY(-3px);
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <form action="{% url 'signin' %}" method="post">
+    {% csrf_token %}
+    <h3>SIGN IN below:</h3>
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" placeholder="Enter username" required />
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" placeholder="Enter password" required />
+    <button type="submit">SIGN IN</button>
+  </form>
+</body>
+</html>

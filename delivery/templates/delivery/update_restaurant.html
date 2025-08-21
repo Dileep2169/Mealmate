@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Update Restaurant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(to right, #a1c4fd, #c2e9fb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    form {
+      background-color: #ffffff;
+      padding: 35px 40px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      max-width: 450px;
+      width: 100%;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #444;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+
+    input:focus {
+      border-color: #5fa8d3;
+      box-shadow: 0 0 5px rgba(95, 168, 211, 0.3);
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #5fa8d3;
+      color: white;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #4d94c0;
+    }
+  </style>
+</head>
+<body>
+  <form action="{% url 'update_restaurant' restaurant.id %}" method="post">
+    {% csrf_token %}
+    
+    <label>Restaurant Name</label>
+    <input type="text" name="name" value="{{ restaurant.name }}" required>
+
+    <label>Picture URL</label>
+    <input type="text" name="picture" value="{{ restaurant.picture }}" required>
+
+    <label>Cuisine</label>
+    <input type="text" name="cuisine" value="{{ restaurant.cuisine }}" required>
+
+    <label>Rating</label>
+    <input type="number" name="rating" min="0" max="5" step="0.5" value="{{ restaurant.rating }}" required>
+
+    <button type="submit">Update Restaurant</button>
+  </form>
+</body>
+</html>

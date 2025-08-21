@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Menu Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #fbd3e9, #bb377d);
+      padding: 40px 20px;
+      color: #333;
+    }
+
+    h2 {
+      text-align: center;
+      color: #fff;
+      margin: 40px 0 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 40px;
+      background-color: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    th {
+      background-color: #ff4e8a;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    td {
+      padding: 15px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    tr:hover {
+      background-color: #fff1f7;
+      transition: 0.3s ease;
+    }
+
+    img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .veg {
+      color: green;
+      font-weight: 600;
+    }
+
+    .non-veg {
+      color: #d62828;
+      font-weight: 600;
+    }
+
+    form {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #444;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="url"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      transition: 0.3s ease;
+      font-size: 15px;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #ff4e8a;
+      box-shadow: 0 0 4px rgba(255, 78, 138, 0.3);
+      outline: none;
+    }
+
+    input[type="checkbox"] {
+      transform: scale(1.2);
+      margin-right: 10px;
+    }
+
+    button {
+      background-color: #ff4e8a;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #e0437a;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Current Menu</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Item Name</th>
+        <th>Picture</th>
+        <th>Description</th>
+        <th>Price</th>
+        <th>Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in itemList %}
+      <tr>
+        <td>{{ item.name }}</td>
+        <td><img src="{{ item.picture }}"></td>
+        <td>{{ item.description }}</td>
+        <td>₹{{ item.price }}</td>
+        <td>
+          {% if item.vegeterian %}
+            <span class="veg">🌱 Veg</span>
+          {% else %}
+            <span class="non-veg">🍗 Non-Veg</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>Add Menu Item</h2>
+  <form action="{% url 'update_menu' restaurant.id %}" method="post">
+    {% csrf_token %}
+    
+    <label for="name">Item Name:</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="description">Description:</label>
+    <textarea id="description" name="description" rows="3" required></textarea>
+
+    <label for="price">Price (₹):</label>
+    <input type="number" id="price" name="price" step="0.01" required>
+
+    <label for="vegeterian">
+      <input type="checkbox" id="vegeterian" name="vegeterian">
+      Vegetarian
+    </label>
+
+    <label for="picture">Image URL:</label>
+    <input type="url" id="picture" name="picture">
+
+    <button type="submit">Add Item</button>
+  </form>
+
+</body>
+</html>

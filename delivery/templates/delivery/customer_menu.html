@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Menu</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(140deg, #f8f9ff, #eef4ff);
+            color: #333;
+        }
+
+        h3 {
+            text-align: center;
+            font-size: 26px;
+            margin-bottom: 25px;
+            color: #2d3436;
+        }
+
+        .cart-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ff7043, #f4511e);
+            color: #fff;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .cart-link:hover {
+            background: linear-gradient(135deg, #f4511e, #c62828);
+            transform: translateY(-2px);
+        }
+
+        .menu-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            background: #fff;
+        }
+
+        thead {
+            background: linear-gradient(90deg, #42a5f5, #1e88e5);
+            color: white;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: center;
+        }
+
+        td {
+            font-size: 15px;
+            color: #444;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f9faff;
+        }
+
+        tbody tr:hover {
+            background: #e8f0fe;
+            transition: 0.3s;
+        }
+
+        img {
+            width: 90px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+        }
+
+        .add-btn {
+            display: inline-block;
+            padding: 8px 14px;
+            background: linear-gradient(135deg, #43a047, #2e7d32);
+            border-radius: 6px;
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background 0.3s ease, transform 0.2s;
+        }
+
+        .add-btn:hover {
+            background: linear-gradient(135deg, #2e7d32, #1b5e20);
+            transform: translateY(-2px);
+        }
+
+        .add-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Badge for Veg/Non-Veg */
+        .veg {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #43a047;
+            color: white;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .non-veg {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #e53935;
+            color: white;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <h3>Welcome {{username}}!</h3>
+
+    <a class="cart-link" href="{% url 'show_cart' username %}">🛒 Go to cart</a>
+
+    <table class="menu-table">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Picture</th>
+                <th>Description</th>
+                <th>Price (₹)</th>
+                <th>Type</th>
+                <th>Operation</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in itemList %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>
+                    <img src="{{ item.picture }}" alt="{{ item.name }}">
+                </td>
+                <td>{{ item.description }}</td>
+                <td><b>₹{{ item.price }}</b></td>
+                <td>
+                    {% if item.vegeterian %}
+                        <span class="veg">🌱 Veg</span>
+                    {% else %}
+                        <span class="non-veg">🍗 Non-Veg</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a class="add-btn" href="{% url 'add_to_cart' item.id username %}">
+                        ➕ Add to cart
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
