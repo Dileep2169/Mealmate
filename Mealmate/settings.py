@@ -122,5 +122,5 @@ STATIC_URL = 'static/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-RAZORPAY_KEY_ID = 'rzp_test_R7yyd6gTYsttuN'
-RAZORPAY_KEY_SECRET = '14sHC6IFQo6Bg8Q0vOs8T8NG'
+RAZORPAY_KEY_ID = 'rzp_test_Rn34GitAgvYflC'
+RAZORPAY_KEY_SECRET = 'H9D78l6UILdH3Ux4MVwtPJot'
